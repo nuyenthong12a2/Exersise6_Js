@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bài tập MiniProject</title>
+
+</head>
+<body>
+    
+         <script>
+    let arr = [];
+    let loop = true;
+
+    while (loop) {
+        let menu = `
+        ----------- Menu Quản Lý Mảng -----------
+        1. Nhập dãy số 
+        2. Hiển thị mảng
+        3. Tìm Max và Min
+        4. Tính tổng các phần tử
+        5. Tìm kiếm phần tử
+        6. Đảo ngược mảng
+        7. Thoát chương trình
+        Lựa chọn của bạn (1-7):`;
+
+        let choice = +prompt(menu);
+
+        switch (choice) {
+            case 1: // Nhập dãy số
+                let input = prompt("Nhập dãy số (cách nhau bởi dấu phẩy):");
+                if (input) {
+                    let tempArray = input.split(",");
+                    arr = []; // Reset mảng cũ
+                    for (let i = 0; i < tempArray.length; i++) {
+                        let num = Number(tempArray[i].trim());
+                        if (!isNaN(num)) { // Kiểm tra nếu là số hợp lệ mới thêm vào
+                            arr.push(num);
+                        }
+                    }
+                    alert("Đã nhập mảng thành công!");
+                }
+                break;
+
+            case 2: // Hiển thị mảng
+                if (arr.length === 0) {
+                    alert("Mảng hiện đang trống!");
+                } else {
+                    let displayStr = "";
+                    for (let i = 0; i < arr.length; i++) {
+                        displayStr += arr[i];
+                        if (i < arr.length - 1) displayStr += " - ";
+                    }
+                    alert("Mảng hiện tại: " + displayStr);
+                }
+                break;
+
+            case 3: // Tìm Max/Min
+                if (arr.length === 0) {
+                    alert("Mảng trống, không có giá trị Max/Min!");
+                } else {
+                    let max = arr[0];
+                    let min = arr[0];
+                    for (let i = 1; i < arr.length; i++) {
+                        if (arr[i] > max) max = arr[i];
+                        if (arr[i] < min) min = arr[i];
+                    }
+                    alert("Giá trị lớn nhất: " + max + "\nGiá trị nhỏ nhất: " + min);
+                }
+                break;
+
+            case 4: // Tính tổng
+                if (arr.length === 0) {
+                    alert("Mảng trống, tổng bằng 0");
+                } else {
+                    let sum = 0;
+                    for (let num of arr) {
+                        sum += num;
+                    }
+                    alert("Tổng giá trị các phần tử trong mảng là: " + sum);
+                }
+                break;
+
+            case 5: // Tìm kiếm
+                if (arr.length === 0) {
+                    alert("Mảng trống, không có gì để tìm!");
+                } else {
+                    let findNumber = +prompt("Nhập số cần tìm vị trí:");
+                    let foundIndex = -1;
+                    for (let i = 0; i < arr.length; i++) {
+                        if (arr[i] === findNumber) {
+                            foundIndex = i;
+                            break;
+                        }
+                    }
+                    if (foundIndex !== -1) {
+                        alert("Số " + findNumber + " nằm ở vị trí index: " + foundIndex);
+                    } else {
+                        alert("Không tìm thấy số " + findNumber + " trong mảng");
+                    }
+                }
+                break;
+
+            case 6: // Đảo ngược
+                if (arr.length === 0) {
+                    alert("Mảng đang trống!");
+                } else {
+                    arr.reverse();
+                    alert("Mảng đã được đảo ngược!");
+                }
+                break;
+
+            case 7: // Thoát
+                alert("Cảm ơn bạn đã sử dụng ứng dụng! Tạm biệt.");
+                loop = false;
+                break;
+
+            default:
+                alert("Lựa chọn không hợp lệ, vui lòng nhập từ 1 đến 7!");
+                break;
+        }
+    }
+</script>
+
+</body>
+</html>

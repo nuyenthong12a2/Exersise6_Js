@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        let numElements = parseInt(prompt("Nhập số lượng phần tử n:"));
+let charArray = [];
+let totalSum = 0;
+
+for (let i = 0; i < numElements; i++) {
+    let char = prompt(`Nhập ký tự thứ ${i + 1}:`);
+    charArray.push(char);
+    
+    if (char !== " " && !isNaN(char)) {
+        totalSum += Number(char);
+    }
+}
+
+console.log("Mảng ký tự:", charArray);
+console.log("Tổng các ký tự là số là:", totalSum);
+    </script>
+</body>
+</html>

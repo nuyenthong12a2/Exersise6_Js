@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        let numbers = [];
+let count = 0;
+
+for (let i = 0; i < 10; i++) {
+    let value = parseInt(prompt(`Nhập phần tử thứ ${i + 1}:`));
+    numbers.push(value);
+    if (value >= 10) {
+        count++;
+    }
+}
+
+console.log("Mảng đã nhập:", numbers);
+console.log("Số lượng số nguyên >= 10 là:", count);
+    </script>
+</body>
+</html>

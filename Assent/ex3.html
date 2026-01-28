@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        let n = parseInt(prompt("Nhập số lượng phần tử n:"));
+let arrayC = [];
+let countNegative = 0;
+
+for (let i = 0; i < n; i++) {
+    let val = parseInt(prompt(`Nhập phần tử thứ ${i + 1}:`));
+    arrayC.push(val);
+    if (val < 0) {
+        countNegative++;
+    }
+}
+
+console.log("Mảng:", arrayC);
+console.log("Số lượng số nguyên âm là:", countNegative);
+    </script>
+</body>
+</html>

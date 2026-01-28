@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        let inputChars = ["a", "1", "b", "5", "z", "9", " "];
+let digitCount = 0;
+
+for (let char of inputChars) {
+   
+    if (char !== " " && !isNaN(char)) {
+        digitCount++;
+    }
+}
+
+console.log("Số lượng ký tự số trong mảng là:", digitCount);
+    </script>
+</body>
+</html>
